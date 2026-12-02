@@ -1,0 +1,103 @@
+close all; clear; clc;
+% Fig. 4A: radial residual strain along wire F (run 4635) compared with the
+% uniaxial-stress prediction -nu*eps_xx from the axial strain (run 4633).
+% Both runs use their own tip point as d0; error bars +-1 standard deviation;
+% the grey band is the prediction +- its uncertainty.
+% Style of the published Fig. 4A: 3.85 x 3.0 in, Arial 7 pt, regular-weight axis
+% labels, ticks only where labelled (x every 20 mm of distance from the tip,
+% y every 100 microstrain), true minus signs, measured strain #0072B2, prediction black dashed,
+% socket core region shaded #FFD9D9 from 96 mm, boundary line yellow.
+% Output (this folder): Fig4A_radial_residual_strain.pdf/.png
+
+script_dir = fileparts(mfilename('fullpath'));
+data = readtable(fullfile(script_dir, 'fitted_values.csv'), 'TextType', 'string');
+
+axial = sortrows(data(data.measurement_direction == "axial", :), ...
+    'plot_order');
+radial = sortrows(data(data.measurement_direction == "radial", :), ...
+    'plot_order');
+
+axial_strain = (axial.d_spacing_angstrom - axial.d0_angstrom) ...
+    ./ axial.d0_angstrom * 1e6;
+radial_strain = (radial.d_spacing_angstrom - radial.d0_angstrom) ...
+    ./ radial.d0_angstrom * 1e6;
+axial_uncertainty = sqrt( ...
+    (axial.d_spacing_uncertainty_angstrom ./ axial.d0_angstrom).^2 + ...
+    (axial.d_spacing_angstrom .* axial.d0_uncertainty_angstrom ...
+    ./ axial.d0_angstrom.^2).^2) * 1e6;
+radial_uncertainty = sqrt( ...
+    (radial.d_spacing_uncertainty_angstrom ./ radial.d0_angstrom).^2 + ...
+    (radial.d_spacing_angstrom .* radial.d0_uncertainty_angstrom ...
+    ./ radial.d0_angstrom.^2).^2) * 1e6;
+
+poisson_ratio = 0.28;
+expected_radial_strain = -poisson_ratio .* axial_strain;
+expected_radial_uncertainty = poisson_ratio .* axial_uncertainty;
+
+lower_bound = expected_radial_strain - expected_radial_uncertainty;
+upper_bound = expected_radial_strain + expected_radial_uncertainty;
+x = axial.instrument_position_mm;   % stage position; the tip is x(1)
+x_fill = [x; flipud(x)];
+y_fill = [upper_bound; flipud(lower_bound)];
+
+measured_color = [0, 114, 178] / 255;
+prediction_color = [0, 0, 0];
+core_color = [255, 217, 217] / 255;
+boundary_color = [1, 1, 0];
+core_onset_mm = 96;                    % distance from the tip
+x_core = x(1) - core_onset_mm;         % stage position of the core boundary
+x_limits = [-175, 20];
+y_limits = [-350, 550];
+
+fig = figure('Color', 'w', 'Units', 'inches', 'Position', [5, 5, 3.85, 3.0]);
+ax = axes(fig);
+hold(ax, 'on');
+
+% Socket core region and its boundary (behind the data)
+fill(ax, [x_core, x_limits(1), x_limits(1), x_core], ...
+    [y_limits(1), y_limits(1), y_limits(2), y_limits(2)], core_color, ...
+    'EdgeColor', 'none', 'HandleVisibility', 'off');
+plot(ax, [x_core, x_core], y_limits, 'Color', boundary_color, ...
+    'LineWidth', 2, 'HandleVisibility', 'off');
+
+plot(ax, radial.instrument_position_mm, radial_strain, ...
+    'Color', measured_color, 'LineStyle', '-', ...
+    'Marker', 'diamond', 'MarkerSize', 4, 'LineWidth', 1, ...
+    'MarkerFaceColor', measured_color, ...
+    'DisplayName', strrep(['Measured ' char(949) '_{rr}'], ' ', char(160)));
+plot(ax, x, expected_radial_strain, ...
+    'Color', prediction_color, 'LineStyle', '--', ...
+    'Marker', 'diamond', 'MarkerSize', 4, 'LineWidth', 1, ...
+    'MarkerFaceColor', prediction_color, ...
+    'DisplayName', strrep(['Theoretical ' char(949) '_{rr} under uniaxial stress'], ...
+    ' ', char(160)));   % no-break spaces: the TeX interpreter widens normal spaces
+errorbar(ax, radial.instrument_position_mm, radial_strain, radial_uncertainty, ...
+    'Color', measured_color, 'LineStyle', 'none', ...
+    'LineWidth', 0.5, 'CapSize', 3, 'HandleVisibility', 'off');
+errorbar(ax, x, expected_radial_strain, expected_radial_uncertainty, ...
+    'Color', prediction_color, 'LineStyle', 'none', ...
+    'LineWidth', 0.5, 'CapSize', 3, 'HandleVisibility', 'off');
+fill(ax, x_fill, y_fill, [0.6, 0.6, 0.6], ...
+    'FaceAlpha', 0.15, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+
+set(ax, 'XDir', 'reverse', 'TickDir', 'out', 'Box', 'off', 'Layer', 'top', ...
+    'FontSize', 7, 'FontName', 'Arial', 'LineWidth', 0.5);
+xlim(ax, x_limits);
+x_tick_distances = 0:20:180;                 % mm from the tip
+xticks(ax, flip(x(1) - x_tick_distances));   % stage positions, increasing
+xticklabels(ax, string(flip(x_tick_distances)));
+xtickangle(ax, 0);
+ylim(ax, y_limits);
+yticks(ax, -350:100:550);
+yticklabels(ax, strrep(string(-350:100:550), '-', char(8722)));   % true minus
+xlabel(ax, 'Distance from the tip of the wire (mm)', ...
+    'FontSize', 7, 'FontName', 'Arial', 'FontWeight', 'normal');
+ylabel(ax, ['Radial residual strain (' char(956) char(949) ')'], 'Interpreter', 'none', ...
+    'FontSize', 7, 'FontName', 'Arial', 'FontWeight', 'normal');
+legend(ax, 'Location', 'northwest', 'Box', 'off', ...
+    'FontSize', 7, 'FontName', 'Arial');
+set(ax, 'LooseInset', get(ax, 'TightInset'));
+
+file_stem = fullfile(script_dir, 'Fig4A_radial_residual_strain');
+exportgraphics(fig, [file_stem '.pdf'], 'ContentType', 'vector');
+exportgraphics(fig, [file_stem '.png'], 'Resolution', 300);

@@ -1,0 +1,16 @@
+run_number,analysis_set,specimen,wire,measurement_direction,reflection,measurement_position,description,oncat_run_title
+4381,pole-figures,d0 cut wire piece,,orientation scan,{220},chi-phi grid,Fe {220} pole-figure scan of the d0 cut wire piece.,d0 Short Cut | Pole Figure | Fe 220
+4382,pole-figures,d0 cut wire piece,,orientation scan,{211},chi-phi grid,Fe {211} pole-figure scan of the d0 cut wire piece.,d0 Short Cut | Pole Figure | Fe 211
+4384,axial-residual-strain,d0 cut wire piece,,reference,{211},orientation scan,Fe {211} d0 reference measurement.,d0 Short Cut | Tensor | Fe 211
+4392,axial-residual-strain,B12W,Wire E,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire E.,Failed Puck | Cross sections map | Wire B-F | 'Axial Direction' | 2x2x2 GV | Corrected GV Height
+4394,axial-residual-strain,B12W,Wire E,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire E.,Failed Puck | Cross sections map | Wire B-F | 'Axial Direction' | 2x2x2 GV | Corrected GV Height
+4396,axial-residual-strain,M8N,Wire C,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire C.,Failed Puck | Cross sections map | Wire J-K | 'Axial Direction' | 2x2x2 GV | Corrected GV Height
+4399,axial-residual-strain,M8N,Wire C,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire C.,Failed Puck | Cross sections map | Wire J-K | 'Axial Direction' | 2x2x2 GV | Corrected GV Height
+4400,axial-residual-strain,M8N,Wire B,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire B.,Failed Puck | Cross sections map | Wire L-M | 'Axial Direction' | 2x2x2 GV
+4401,axial-residual-strain,M8N,Wire B,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire B.,Failed Puck | Cross sections map | Wire L-M | 'Axial Direction' | 2x2x2 GV | Filler Points
+4633,radial-residual-strain,B12W,Wire F,axial,{211},along-wire line scan,Axial Fe {211} measurements used in the axial-radial comparison.,Failed Socket Puck | Map Along Wire | Wire A-E | 'Axial Direction' | 3x3x3 GV | Fe 211 (Scan Set INITIAL; Row 1; Rep 1 of 1)
+4635,radial-residual-strain,B12W,Wire F,radial,{211},along-wire line scan,Radial Fe {211} measurements along Wire F.,Failed Socket Puck | Map Along Wire | Wire A-E | Out of Plane Radial Direction | 3x3x3 GV | Fe 211 (Scan Set INITIAL; Row 3; Rep 1 of 1)
+4645,axial-residual-strain,B12W,Wire F,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire F.,Failed Socket Puck | Map Along Wire | Wire A-E | 'Axial Direction' | 2x2x2 GV | Fe 211 (Scan Set INITIAL; Row 1; Rep 1 of 1)
+4646,alignment-sensitivity,B12W,Wire F,axial,{211},four cross-wire locations,Gauge-volume shifts at four positions along Wire F.,Failed Socket Puck | Cross Wire Map | Wire A-E | 'Axial Direction' | 2x2x2 GV | Fe 221 (Scan Set INITIAL; Row 2; Rep 1 of 1)
+4667,axial-residual-strain,B12W,Wire D,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire D.,Failed Socket Puck | Map Along Wire | Wire D-H | 'Axial Direction' | 2x2x2 GV | (Scan Set INITIAL; Row 1; Rep 1 of 1)
+4678,axial-residual-strain,M8N,Wire A,axial,{211},along-wire line scan,Axial Fe {211} measurements along Wire A.,Table Scan Last Run Intact Sample

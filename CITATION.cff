@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use the analysis code, please cite this repository. If you use the neutron diffraction data, please also cite the associated ONCat dataset."
+
+title: "Neutron diffraction analysis of the Arecibo Telescope cable sockets"
+type: software
+
+authors:
+  - given-names: "Ahmet Alperen"
+    family-names: "Koç"
+    orcid: "https://orcid.org/0000-0002-9553-1191"
+
+version: 2.0.0
+
+repository-code: "https://github.com/ahmetalperenkoc/arecibo-socket-neutron-diffraction"
+url: "https://github.com/ahmetalperenkoc/arecibo-socket-neutron-diffraction"
+
+license: BSD-3-Clause
+
+abstract: >-
+  Lossless-compressed neutron diffraction arrays, pyRS-exported fitted
+  quantities, metadata, and MATLAB and Python analysis code used to evaluate
+  residual strain, gauge-volume alignment sensitivity, and crystallographic
+  texture in recovered Arecibo Telescope cable wires.
+
+keywords:
+  - neutron diffraction
+  - residual strain
+  - residual stress
+  - HIDRA
+  - pyRS
+  - Arecibo Telescope
+  - pole figures
+
+references:
+  - type: data
+    authors:
+      - name: "Oak Ridge National Laboratory"
+    title: "Arecibo Telescope neutron diffraction data"
+    doi: "10.14461/oncat.data/3419321"
+    url: "https://oncat.ornl.gov/dois/6a7b8429ad0a3672374c8379"
